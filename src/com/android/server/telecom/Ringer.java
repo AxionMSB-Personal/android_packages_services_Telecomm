@@ -1072,7 +1072,7 @@ public class Ringer {
     private boolean isIncallVibrationEnabled(String setting) {
         final ContentResolver cr = mContext.getContentResolver();
         return Settings.Secure.getIntForUser(cr, setting, 0,
-                cr.getUserId()) == 1;
+                mContext.getUser().getIdentifier()) == 1;
     }
 
     private void doIncallVibration(long[] pattern, int[] amplitude) {
